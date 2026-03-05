@@ -1,0 +1,1158 @@
+/* ================================================================
+   styles.css – Meera Industries Product Page
+   ================================================================
+   TABLE OF CONTENTS
+   1.  CSS Custom Properties (Design Tokens)
+   2.  Reset & Base Styles
+   3.  Utility Classes
+   4.  Sticky Header
+   5.  Hero Section
+   6.  Image Carousel (Hero)
+   7.  Zoom Preview
+   8.  Product Details (Right Column)
+   9.  Trust Strip
+  10.  Technical Specifications Section
+  11.  Applications Carousel Section
+  12.  Contact / CTA Section
+  13.  Footer
+  14.  Responsive Breakpoints
+================================================================ */
+
+
+/* ================================================================
+   1. CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   Central place for all colours, spacing, radii, shadows, etc.
+   Change one variable → the entire page updates.
+================================================================ */
+:root {
+  /* Brand colours */
+  --color-primary:       #2563EB;   /* Blue – buttons, accents        */
+  --color-primary-dark:  #1D4ED8;   /* Hover state for primary        */
+  --color-dark:          #0F172A;   /* Near-black – headings, dark bg */
+  --color-dark-mid:      #1E293B;   /* Table header, footer           */
+  --color-dark-surface:  #263044;   /* Table row background           */
+  --color-cta-bg:        #2D3A8C;   /* Contact section blue card      */
+  --color-text:          #374151;   /* Body text                      */
+  --color-text-muted:    #6B7280;   /* Secondary / caption text       */
+  --color-text-light:    #9CA3AF;   /* Placeholder, subtle text       */
+  --color-border:        #E5E7EB;   /* Light border                   */
+  --color-bg:            #F8F9FB;   /* Light page background          */
+  --color-white:         #FFFFFF;
+
+  /* Yellow tag highlight */
+  --color-tag-bg:        #FEF3C7;
+  --color-tag-text:      #92400E;
+
+  /* Typography */
+  --font-heading: 'Sora', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Spacing scale */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   40px;
+  --space-2xl:  64px;
+  --space-3xl:  96px;
+
+  /* Border radii */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:  0 4px 12px rgba(0,0,0,.10);
+  --shadow-lg:  0 12px 32px rgba(0,0,0,.14);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-normal: 280ms ease;
+  --transition-slow:   400ms ease;
+
+  /* Sticky header height – used for scroll-offset compensation */
+  --header-h: 64px;
+
+  /* Max content width */
+  --max-w: 1200px;
+}
+
+
+/* ================================================================
+   2. RESET & BASE STYLES
+   Minimal opinionated reset following modern best practices
+================================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  /* Offset anchor links so sticky header doesn't overlap target */
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+}
+
+input, select {
+  font-family: inherit;
+}
+
+
+/* ================================================================
+   3. UTILITY CLASSES
+================================================================ */
+
+/* Centred container with max width */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--space-xl);
+}
+
+/* Button base + variants */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast),
+              box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.btn:active { transform: scale(.97); }
+
+/* Solid blue primary */
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+.btn--primary:hover {
+  background: var(--color-primary-dark);
+  box-shadow: var(--shadow-md);
+}
+
+/* Outlined */
+.btn--outline {
+  background: transparent;
+  color: var(--color-dark);
+  border: 1.5px solid var(--color-border);
+}
+.btn--outline:hover {
+  background: var(--color-bg);
+  border-color: #9CA3AF;
+}
+
+/* White ghost (used on dark backgrounds) */
+.btn--ghost-white {
+  background: transparent;
+  color: var(--color-white);
+  border: 1.5px solid rgba(255,255,255,.4);
+}
+.btn--ghost-white:hover {
+  background: rgba(255,255,255,.1);
+}
+
+/* Dark / near-black button */
+.btn--dark {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+.btn--dark:hover {
+  background: #1a2535;
+  box-shadow: var(--shadow-md);
+}
+
+/* Full-width modifier */
+.btn--full { width: 100%; justify-content: center; }
+
+/* Small size */
+.btn--sm { padding: 8px 16px; font-size: .875rem; }
+
+
+/* ================================================================
+   4. STICKY HEADER
+   ─ Hidden above the viewport initially (transform: translateY(-100%))
+   ─ JS adds .header--visible when user scrolls past the hero fold
+   ─ Smooth slide-down via CSS transition
+================================================================ */
+.sticky-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+
+  /* Start off-screen – slides down when .header--visible is added */
+  transform: translateY(-100%);
+  transition: transform var(--transition-normal);
+}
+
+/* JS toggles this class to reveal / hide the header */
+.sticky-header.header--visible {
+  transform: translateY(0);
+}
+
+/* ── Inner row ── */
+.sticky-header__inner {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--space-xl);
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+/* Brand logo */
+.sticky-header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--color-dark);
+  flex-shrink: 0;
+}
+.logo-icon {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+/* Desktop nav links */
+.sticky-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-left: auto;        /* push nav to the right */
+}
+.sticky-header__nav a {
+  font-size: .9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: color var(--transition-fast);
+}
+.sticky-header__nav a:hover { color: var(--color-primary); }
+
+/* CTA button spacing */
+.sticky-header .btn--primary { margin-left: var(--space-md); }
+
+/* ── Hamburger (mobile only) ── */
+.sticky-header__hamburger {
+  display: none;            /* hidden on desktop */
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  margin-left: auto;
+}
+.sticky-header__hamburger span {
+  display: block;
+  height: 2px;
+  background: var(--color-dark);
+  border-radius: 2px;
+  transition: transform var(--transition-normal), opacity var(--transition-fast);
+}
+/* Animate to × when open */
+.sticky-header__hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.sticky-header__hamburger.is-open span:nth-child(2) { opacity: 0; }
+.sticky-header__hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Mobile nav drawer ── */
+.sticky-header__mobile-nav {
+  display: none;            /* JS toggles .is-open → max-height */
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl) var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-white);
+
+  /* Animated via max-height trick */
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-normal);
+}
+.sticky-header__mobile-nav.is-open {
+  display: flex;
+  max-height: 400px;
+}
+.sticky-header__mobile-nav a {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.sticky-header__mobile-nav a:last-child { border-bottom: none; }
+
+
+/* ================================================================
+   5. HERO SECTION
+================================================================ */
+.hero {
+  background: var(--color-bg);
+  padding-top: var(--space-xl);
+  padding-bottom: 0;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--space-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: .875rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xl);
+}
+.breadcrumb a { color: var(--color-text-muted); }
+.breadcrumb a:hover { color: var(--color-primary); }
+.breadcrumb__sep { color: var(--color-text-light); }
+
+/* ── Hero two-column layout ── */
+.hero__layout {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--space-xl);
+  display: grid;
+  grid-template-columns: 1fr 1fr;  /* 50/50 desktop */
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+
+/* ================================================================
+   6. IMAGE CAROUSEL (HERO)
+================================================================ */
+
+/* Outer wrapper constrains width */
+.hero__carousel-wrap { width: 100%; }
+
+/* The carousel container – clips overflow, positions buttons */
+.carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;     /* Maintain consistent height */
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #e2e8f0;
+  box-shadow: var(--shadow-md);
+}
+
+/* Sliding track – all slides sit side by side */
+.carousel__track {
+  display: flex;
+  height: 100%;
+  /* JS sets translateX to scroll between slides */
+  transition: transform var(--transition-slow);
+  will-change: transform;
+}
+
+/* Individual slide */
+.carousel__slide {
+  flex: 0 0 100%;           /* Each slide is exactly 100% of track width */
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;        /* Signal to user that zoom is available */
+}
+
+.carousel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--transition-slow);
+  pointer-events: none;     /* Don't interfere with zoom mouse events */
+}
+
+/* Subtle scale hint on hover */
+.carousel__slide:hover .carousel__img {
+  transform: scale(1.02);
+}
+
+/* ── Prev / Next arrow buttons ── */
+.carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-dark);
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+  border: none;
+}
+.carousel__btn:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-50%) scale(1.08);
+}
+.carousel__btn--prev { left: var(--space-md); }
+.carousel__btn--next { right: var(--space-md); }
+
+/* ── Thumbnail strip ── */
+.carousel__thumbs {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-bottom: var(--space-xs);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.carousel__thumb {
+  flex: 0 0 72px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: .6;
+  border: 2px solid transparent;
+  transition: opacity var(--transition-fast), border-color var(--transition-fast);
+}
+.carousel__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.carousel__thumb:hover { opacity: .85; }
+/* Active thumbnail highlight */
+.carousel__thumb.is-active {
+  opacity: 1;
+  border-color: var(--color-primary);
+}
+
+
+/* ================================================================
+   7. ZOOM PREVIEW
+   A floating magnified view shown beside the carousel on hover.
+   JS positions it and updates the background-position.
+================================================================ */
+
+/* Lens overlay on the slide – shows where the user is pointing */
+.zoom-lens {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  background: rgba(37, 99, 235, .08);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity var(--transition-fast);
+  z-index: 5;
+}
+/* JS adds .is-active to the slide's .zoom-lens while hovering */
+.zoom-lens.is-active { opacity: 1; }
+
+/* The large magnified preview panel – positioned to the right of the carousel */
+.zoom-preview {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 16px);  /* Floats to the right */
+  width: 320px;
+  height: 320px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity var(--transition-fast);
+  background-repeat: no-repeat;
+  background-size: 300% 300%; /* JS overrides with exact zoom ratio */
+}
+.zoom-preview.is-active { opacity: 1; }
+
+
+/* ================================================================
+   8. PRODUCT DETAILS (RIGHT COLUMN)
+================================================================ */
+.hero__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-sm);
+}
+
+/* Certification badges */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 6px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+.badge img { width: 16px; height: 16px; }
+.badge__ce {
+  font-size: .75rem;
+  font-weight: 700;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  padding: 1px 3px;
+}
+
+/* Product heading */
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-dark);
+  letter-spacing: -.02em;
+}
+
+/* Feature bullet list */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.feature-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: .9375rem;
+  color: var(--color-text);
+}
+.feature-list__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+/* Price card */
+.price-card {
+  padding: var(--space-lg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+.price-card__label {
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: var(--space-xs);
+}
+.price-card__value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--space-md);
+}
+.price-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Yellow highlight tags */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .8125rem;
+  font-weight: 500;
+}
+.tag--yellow {
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+}
+
+/* CTA buttons row */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+
+/* ================================================================
+   9. TRUST STRIP
+   Scrolling marquee of company logos below the hero fold
+================================================================ */
+.trust-strip {
+  margin-top: var(--space-3xl);
+  padding: var(--space-xl) 0;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.trust-strip__tagline {
+  font-size: .875rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+/* Scrolling logos container */
+.trust-strip__logos {
+  display: flex;
+  gap: var(--space-2xl);
+  overflow: hidden;
+  /* Infinite horizontal marquee via CSS animation */
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+  justify-content: flex-start;
+  padding-inline: var(--space-xl);
+}
+
+/* Pause marquee on hover for accessibility */
+.trust-strip__logos:hover { animation-play-state: paused; }
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Individual logo block */
+.trust-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: .9375rem;
+  font-weight: 400;
+  color: var(--color-dark);
+  letter-spacing: .02em;
+  flex-shrink: 0;
+}
+.trust-logo strong { font-weight: 800; }
+.trust-logo small  { font-size: .55rem; letter-spacing: .12em; color: var(--color-text-muted); }
+
+
+/* ================================================================
+  10. TECHNICAL SPECIFICATIONS SECTION
+================================================================ */
+.tech-specs {
+  background: var(--color-dark);  /* Dark navy background */
+  color: var(--color-white);
+  padding: var(--space-3xl) 0;
+}
+
+.tech-specs__inner { /* uses .container */ }
+
+.tech-specs__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: var(--space-md);
+}
+
+.tech-specs__subtitle {
+  font-size: 1rem;
+  color: rgba(255,255,255,.6);
+  max-width: 560px;
+  margin-bottom: var(--space-xl);
+}
+
+/* Scroll wrapper for the table on small screens */
+.specs-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: var(--shadow-lg);
+}
+
+/* The actual table */
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9375rem;
+}
+
+/* Header row */
+.specs-table thead tr {
+  background: var(--color-dark-mid);
+}
+.specs-table thead th {
+  padding: 14px 24px;
+  text-align: left;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+}
+
+/* Body rows */
+.specs-table tbody tr {
+  background: var(--color-dark-surface);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  transition: background var(--transition-fast);
+}
+.specs-table tbody tr:last-child { border-bottom: none; }
+.specs-table tbody tr:hover { background: rgba(255,255,255,.06); }
+
+.specs-table tbody td {
+  padding: 14px 24px;
+  color: rgba(255,255,255,.85);
+}
+/* First column – slightly bolder / label style */
+.specs-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--color-white);
+  width: 40%;
+}
+
+/* Download button row */
+.tech-specs__actions {
+  margin-top: var(--space-xl);
+  display: flex;
+  justify-content: center;
+}
+
+
+/* ================================================================
+  11. APPLICATIONS CAROUSEL SECTION
+================================================================ */
+.applications {
+  background: var(--color-bg);
+  padding: var(--space-3xl) 0;
+  overflow: hidden;         /* Clips the scrolling card strip */
+}
+
+/* Header row: heading+description on the left, arrows on the right */
+.applications__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+
+.applications__text { max-width: 600px; }
+
+.applications__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-dark);
+  margin-bottom: var(--space-md);
+}
+
+.applications__subtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+/* Arrow button pair */
+.applications__controls { display: flex; gap: var(--space-sm); }
+
+.app-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-dark);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast), background var(--transition-fast),
+              transform var(--transition-fast);
+}
+.app-btn:hover {
+  background: var(--color-dark);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+  transform: scale(1.06);
+}
+
+/* ── Scrollable card track (full-width bleed) ── */
+.app-carousel {
+  overflow: hidden;         /* JS scrolls the inner track */
+  cursor: grab;
+}
+.app-carousel:active { cursor: grabbing; }
+
+.app-carousel__track {
+  display: flex;
+  gap: var(--space-lg);
+  padding-inline: var(--space-xl);  /* Indent from page edge */
+  transition: transform var(--transition-slow);
+  will-change: transform;
+}
+
+/* ── Application card ── */
+.app-card {
+  flex: 0 0 340px;          /* Fixed width; multiple visible at once */
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+  outline: none;
+}
+.app-card:hover, .app-card:focus-visible {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+/* Image container – overflow hidden for zoom effect */
+.app-card__img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  position: relative;
+}
+
+/* The card image – zooms in smoothly on card hover */
+.app-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+.app-card:hover .app-card__img,
+.app-card:focus-visible .app-card__img {
+  transform: scale(1.1);    /* Zoom-in effect on card hover */
+}
+
+/* Dark gradient overlay at the bottom of the image */
+.app-card__img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,15,25,.75) 30%, transparent 80%);
+  pointer-events: none;
+}
+
+/* Text overlay sitting on top of gradient */
+.app-card__body {
+  padding: var(--space-lg);
+}
+.app-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--space-sm);
+}
+.app-card__desc {
+  font-size: .875rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+
+/* ================================================================
+  12. CONTACT / CTA SECTION
+================================================================ */
+.contact {
+  background: var(--color-bg);
+  padding: var(--space-3xl) 0;
+}
+
+/* Blue rounded card wrapper */
+.contact__card {
+  background: var(--color-cta-bg);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+/* ── Left column: text ── */
+.contact__left { color: var(--color-white); }
+
+.contact__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: var(--space-md);
+}
+
+.contact__subtitle {
+  font-size: 1rem;
+  color: rgba(255,255,255,.75);
+  line-height: 1.65;
+  max-width: 420px;
+}
+
+.contact__divider {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,.2);
+  margin: var(--space-xl) 0;
+}
+
+.contact__info {
+  font-size: .9rem;
+  color: rgba(255,255,255,.75);
+  line-height: 1.65;
+}
+.contact__email {
+  color: var(--color-white);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Right column: form card ── */
+.contact__form-wrap {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.contact__form-title {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--space-lg);
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Shared input styles */
+.contact__input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: .9375rem;
+  color: var(--color-dark);
+  background: var(--color-white);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.contact__input::placeholder { color: var(--color-text-light); }
+.contact__input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* Phone row: flag select + number input side by side */
+.contact__phone-row {
+  display: flex;
+  gap: var(--space-sm);
+}
+.contact__select {
+  padding: 12px 10px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: .9375rem;
+  color: var(--color-dark);
+  background: var(--color-white);
+  cursor: pointer;
+  outline: none;
+  min-width: 72px;
+  transition: border-color var(--transition-fast);
+}
+.contact__select:focus { border-color: var(--color-primary); }
+.contact__input--phone { flex: 1; }
+
+/* Inline feedback message (shown by JS after submit) */
+.contact__feedback {
+  font-size: .875rem;
+  font-weight: 500;
+  min-height: 1.2em;
+  text-align: center;
+}
+.contact__feedback.success { color: #16a34a; }
+.contact__feedback.error   { color: #dc2626; }
+
+
+/* ================================================================
+  13. FOOTER
+================================================================ */
+.footer {
+  background: var(--color-dark-mid);
+  color: rgba(255,255,255,.6);
+  padding: var(--space-lg) 0;
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.footer__copy { font-size: .875rem; }
+.footer__nav {
+  display: flex;
+  gap: var(--space-lg);
+}
+.footer__nav a {
+  font-size: .875rem;
+  transition: color var(--transition-fast);
+}
+.footer__nav a:hover { color: var(--color-white); }
+
+
+/* ================================================================
+  14. RESPONSIVE BREAKPOINTS
+  ─ 1024px: tablet landscape
+  ─  768px: tablet portrait
+  ─  640px: large mobile
+  ─  480px: small mobile
+================================================================ */
+
+/* ── 1024px ── */
+@media (max-width: 1024px) {
+  :root { --space-xl: 28px; }
+
+  /* Hide zoom preview (not enough room) */
+  .zoom-preview { display: none !important; }
+
+  /* Hero stacks vertically */
+  .hero__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  /* Carousel full width */
+  .carousel { aspect-ratio: 16 / 9; }
+
+  /* Contact card stacks */
+  .contact__card {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  /* Show hamburger, hide desktop nav */
+  .sticky-header__nav,
+  .sticky-header .btn--primary { display: none; }
+  .sticky-header__hamburger { display: flex; }
+}
+
+/* ── 768px ── */
+@media (max-width: 768px) {
+  :root { --space-xl: 20px; }
+
+  .hero__title { font-size: 1.75rem; }
+
+  /* Applications header stacks */
+  .applications__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Smaller cards in applications */
+  .app-card { flex: 0 0 280px; }
+
+  /* Full width action buttons on hero */
+  .hero__actions { flex-direction: column; }
+  .hero__actions .btn { width: 100%; justify-content: center; }
+
+  /* Specs table scrollable */
+  .specs-table tbody td:first-child { width: auto; }
+}
+
+/* ── 640px ── */
+@media (max-width: 640px) {
+  .hero__title { font-size: 1.5rem; }
+  .tech-specs__title,
+  .applications__title,
+  .contact__title { font-size: 1.5rem; }
+
+  .badges { gap: 6px; }
+  .badge  { font-size: .75rem; padding: 4px 10px; }
+
+  .app-card { flex: 0 0 260px; }
+
+  .contact__card { padding: var(--space-lg); }
+  .contact__form-wrap { padding: var(--space-lg); }
+
+  .footer__inner { flex-direction: column; text-align: center; }
+  .footer__nav { justify-content: center; }
+
+  /* Trust logos smaller gaps on mobile */
+  .trust-strip__logos { gap: var(--space-xl); }
+}
+
+/* ── 480px ── */
+@media (max-width: 480px) {
+  .carousel__btn { width: 36px; height: 36px; font-size: .95rem; }
+  .app-card { flex: 0 0 230px; }
+  .app-carousel__track { padding-inline: var(--space-md); }
+}

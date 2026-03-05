@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium HDPE Pipes & Coils – Meera Industries</title>
+  <!-- Link to our external stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Google Fonts: Sora for headings, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       STICKY HEADER
+       Appears (slides down) after the user scrolls past the hero fold.
+       Controlled via JS: adds .header--visible class on scroll.
+  ============================================================ -->
+  <header class="sticky-header" id="stickyHeader" role="banner">
+    <div class="sticky-header__inner">
+      <!-- Brand logo / name -->
+      <a href="#" class="sticky-header__logo" aria-label="Meera Industries home">
+        <span class="logo-icon">▲</span>
+        <span>Meera Industries</span>
+      </a>
+
+      <!-- Primary navigation links -->
+      <nav class="sticky-header__nav" aria-label="Primary navigation">
+        <a href="#hero">Products</a>
+        <a href="#tech-specs">Specifications</a>
+        <a href="#applications">Applications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- CTA button in the header -->
+      <a href="#contact" class="btn btn--primary btn--sm">Get a Quote</a>
+
+      <!-- Hamburger toggle – visible on mobile only -->
+      <button class="sticky-header__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <nav class="sticky-header__mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#hero">Products</a>
+      <a href="#tech-specs">Specifications</a>
+      <a href="#applications">Applications</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn--primary">Get a Quote</a>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- ============================================================
+         SECTION 1 – HERO / PRODUCT FOLD
+         Left: image carousel with thumbnails
+         Right: product details, pricing, CTAs
+    ============================================================ -->
+    <section class="hero" id="hero" aria-label="Product hero">
+      <!-- Breadcrumb navigation -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="#">Products</a>
+        <span class="breadcrumb__sep" aria-hidden="true">›</span>
+        <span>Two For One Twister</span>
+      </nav>
+
+      <div class="hero__layout">
+
+        <!-- ── LEFT COLUMN: Image Carousel ── -->
+        <div class="hero__carousel-wrap">
+
+          <!-- Main large image viewer -->
+          <div class="carousel" id="mainCarousel" role="region" aria-label="Product image carousel">
+
+            <!-- Slides container – overflow hidden, JS translates it -->
+            <div class="carousel__track" id="carouselTrack">
+              <!-- Each slide wraps an image; JS adds zoom-preview on hover -->
+              <div class="carousel__slide" data-index="0">
+                <img
+                  src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=80"
+                  alt="HDPE pipes being laid on industrial site – slide 1"
+                  class="carousel__img"
+                />
+                <!-- Zoom lens overlay – positioned by JS on mousemove -->
+                <div class="zoom-lens" aria-hidden="true"></div>
+              </div>
+
+              <div class="carousel__slide" data-index="1">
+                <img
+                  src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80"
+                  alt="Close-up of HDPE pipe joint – slide 2"
+                  class="carousel__img"
+                />
+                <div class="zoom-lens" aria-hidden="true"></div>
+              </div>
+
+              <div class="carousel__slide" data-index="2">
+                <img
+                  src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=700&q=80"
+                  alt="Industrial pipeline installation – slide 3"
+                  class="carousel__img"
+                />
+                <div class="zoom-lens" aria-hidden="true"></div>
+              </div>
+
+              <div class="carousel__slide" data-index="3">
+                <img
+                  src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=700&q=80"
+                  alt="Worker inspecting pipeline coils – slide 4"
+                  class="carousel__img"
+                />
+                <div class="zoom-lens" aria-hidden="true"></div>
+              </div>
+
+              <div class="carousel__slide" data-index="4">
+                <img
+                  src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=700&q=80"
+                  alt="Overhead shot of HDPE pipe coils – slide 5"
+                  class="carousel__img"
+                />
+                <div class="zoom-lens" aria-hidden="true"></div>
+              </div>
+
+              <div class="carousel__slide" data-index="5">
+                <img
+                  src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&q=80"
+                  alt="Fishnet manufacturing application – slide 6"
+                  class="carousel__img"
+                />
+                <div class="zoom-lens" aria-hidden="true"></div>
+              </div>
+            </div><!-- /.carousel__track -->
+
+            <!-- Prev / Next arrow buttons -->
+            <button class="carousel__btn carousel__btn--prev" id="prevBtn" aria-label="Previous image">&#8592;</button>
+            <button class="carousel__btn carousel__btn--next" id="nextBtn" aria-label="Next image">&#8594;</button>
+
+            <!-- Zoom preview window – shown on hover over a slide -->
+            <div class="zoom-preview" id="zoomPreview" aria-hidden="true" role="img" aria-label="Zoomed image preview"></div>
+          </div><!-- /.carousel -->
+
+          <!-- Thumbnail strip below the main carousel -->
+          <div class="carousel__thumbs" id="thumbStrip" role="tablist" aria-label="Carousel thumbnails">
+            <!-- Thumbnails generated by JS from the slides -->
+          </div>
+
+        </div><!-- /.hero__carousel-wrap -->
+
+
+        <!-- ── RIGHT COLUMN: Product Details ── -->
+        <div class="hero__details">
+
+          <!-- Certification badges row -->
+          <div class="badges" role="list" aria-label="Certifications">
+            <span class="badge" role="listitem">
+              <img src="https://img.icons8.com/color/20/certificate.png" alt="" aria-hidden="true" />
+              BIS Certified
+            </span>
+            <span class="badge" role="listitem">
+              <img src="https://img.icons8.com/color/20/certificate.png" alt="" aria-hidden="true" />
+              ISO Certified
+            </span>
+            <span class="badge" role="listitem">
+              <span class="badge__ce" aria-hidden="true">CE</span>
+              CE Certified
+            </span>
+          </div>
+
+          <!-- Product heading -->
+          <h1 class="hero__title">
+            Premium HDPE Pipes<br />
+            &amp; Coils for Modern<br />
+            Infrastructure
+          </h1>
+
+          <!-- Feature bullet list -->
+          <ul class="feature-list" aria-label="Key features">
+            <li class="feature-list__item">
+              <svg class="feature-list__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2563EB"/><path d="M6 10l3 3 5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Leak-Proof Fusion Joints
+            </li>
+            <li class="feature-list__item">
+              <svg class="feature-list__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2563EB"/><path d="M6 10l3 3 5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Chemical Resistance
+            </li>
+            <li class="feature-list__item">
+              <svg class="feature-list__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2563EB"/><path d="M6 10l3 3 5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              50+ Year Service Life
+            </li>
+            <li class="feature-list__item">
+              <svg class="feature-list__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2563EB"/><path d="M6 10l3 3 5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Flexible Installation
+            </li>
+            <li class="feature-list__item">
+              <svg class="feature-list__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2563EB"/><path d="M6 10l3 3 5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Flexible Installation
+            </li>
+          </ul>
+
+          <!-- Price range card -->
+          <div class="price-card">
+            <p class="price-card__label">Price Range</p>
+            <p class="price-card__value">₹4,80,000 – 7,90,000</p>
+            <div class="price-card__tags">
+              <span class="tag tag--yellow">Shipping: 6–12 days</span>
+              <span class="tag tag--yellow">Returns: If returned within 7 days</span>
+            </div>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary">Get Custom Quote</a>
+            <a href="#tech-specs" class="btn btn--outline">
+              View Technical Specs
+              <span aria-hidden="true">›</span>
+            </a>
+          </div>
+
+        </div><!-- /.hero__details -->
+      </div><!-- /.hero__layout -->
+
+      <!-- Trust strip: logos of trusted companies -->
+      <div class="trust-strip" aria-label="Trusted by companies globally">
+        <p class="trust-strip__tagline">Trusted by Hundreds of Companies Globally</p>
+        <div class="trust-strip__logos" aria-hidden="true">
+          <!-- Repeated brand text logos (replace with real SVGs if available) -->
+          <span class="trust-logo">EURO<strong>FLEX</strong><small>WE CREATE SOLUTIONS</small></span>
+          <span class="trust-logo">EURO<strong>FLEX</strong><small>WE CREATE SOLUTIONS</small></span>
+          <span class="trust-logo">EURO<strong>FLEX</strong><small>WE CREATE SOLUTIONS</small></span>
+          <span class="trust-logo">EURO<strong>FLEX</strong><small>WE CREATE SOLUTIONS</small></span>
+          <span class="trust-logo">EURO<strong>FLEX</strong><small>WE CREATE SOLUTIONS</small></span>
+          <span class="trust-logo">EURO<strong>FLEX</strong><small>WE CREATE SOLUTIONS</small></span>
+        </div>
+      </div>
+    </section><!-- /#hero -->
+
+
+    <!-- ============================================================
+         SECTION 2 – TECHNICAL SPECIFICATIONS
+         Dark background table layout
+    ============================================================ -->
+    <section class="tech-specs" id="tech-specs" aria-label="Technical specifications">
+      <div class="tech-specs__inner container">
+        <h2 class="tech-specs__title">Technical Specifications at a Glance</h2>
+        <p class="tech-specs__subtitle">
+          Comprehensive performance data demonstrating our commitment to quality and engineering excellence.
+        </p>
+
+        <!-- Responsive specifications table -->
+        <div class="specs-table-wrap" role="region" aria-label="Specifications table" tabindex="0">
+          <table class="specs-table" aria-label="HDPE pipe technical specifications">
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Specification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pipe Diameter Range</td>
+                <td>20mm to 1600mm (3/4" to 63")</td>
+              </tr>
+              <tr>
+                <td>Pressure Ratings</td>
+                <td>PN 2.5, PN 4, PN 6, PN 8, PN 10, PN 12.5, PN 16</td>
+              </tr>
+              <tr>
+                <td>Standard Dimension Ratio</td>
+                <td>SDR 33, SDR 26, SDR 21, SDR 17, SDR 13.6, SDR 11</td>
+              </tr>
+              <tr>
+                <td>Operating Temperature</td>
+                <td>-40C to +80C (-40F to +176F)</td>
+              </tr>
+              <tr>
+                <td>Service Life</td>
+                <td>50+ Years (at 20 degrees C, PN 10)</td>
+              </tr>
+              <tr>
+                <td>Material Density</td>
+                <td>0.95 – 0.96 g/cm3</td>
+              </tr>
+              <tr>
+                <td>Certification Standards</td>
+                <td>IS 5984, ISO 4427, ASTM D3035</td>
+              </tr>
+              <tr>
+                <td>Joint Type</td>
+                <td>Butt Fusion, Electrofusion, Mechanical</td>
+              </tr>
+              <tr>
+                <td>Coil Lengths</td>
+                <td>Up to 500mm (for smaller diameters)</td>
+              </tr>
+              <tr>
+                <td>Country of Origin</td>
+                <td>🇮🇳 India</td>
+              </tr>
+            </tbody>
+          </table>
+        </div><!-- /.specs-table-wrap -->
+
+        <!-- Download CTA -->
+        <div class="tech-specs__actions">
+          <button class="btn btn--ghost-white" type="button">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1v9m0 0l-3-3m3 3l3-3M2 12v2a1 1 0 001 1h10a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Download Full Technical Datasheet
+          </button>
+        </div>
+      </div>
+    </section><!-- /#tech-specs -->
+
+
+    <!-- ============================================================
+         SECTION 3 – VERSATILE APPLICATIONS CAROUSEL
+         Horizontal scrollable card carousel with prev/next buttons
+         Hovering a card image triggers a zoom-in effect
+    ============================================================ -->
+    <section class="applications" id="applications" aria-label="Versatile applications">
+      <div class="applications__header container">
+        <div class="applications__text">
+          <h2 class="applications__title">Versatile Applications Across Industries</h2>
+          <p class="applications__subtitle">
+            From technical textiles to packaging materials, our precision-engineered
+            machinery delivers superior performance across diverse applications.
+          </p>
+        </div>
+
+        <!-- Prev/Next arrow controls for the applications carousel -->
+        <div class="applications__controls" role="group" aria-label="Carousel controls">
+          <button class="app-btn" id="appPrev" aria-label="Previous application">&#8592;</button>
+          <button class="app-btn" id="appNext" aria-label="Next application">&#8594;</button>
+        </div>
+      </div>
+
+      <!-- Full-width scrollable card strip (no side padding to allow edge bleed) -->
+      <div class="app-carousel" id="appCarousel" role="region" aria-label="Applications carousel">
+        <div class="app-carousel__track" id="appTrack">
+
+          <!-- Application card – each has an image with zoom-on-hover overlay -->
+          <article class="app-card" tabindex="0">
+            <div class="app-card__img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500&q=80"
+                alt="Fishnet manufacturing application"
+                class="app-card__img"
+              />
+            </div>
+            <div class="app-card__body">
+              <h3 class="app-card__title">Fishnet Manufacturing</h3>
+              <p class="app-card__desc">
+                High-performance twisting solutions for packaging yarn, strapping materials,
+                and reinforcement threads used in modern packaging applications.
+              </p>
+            </div>
+          </article>
+
+          <article class="app-card" tabindex="0">
+            <div class="app-card__img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=500&q=80"
+                alt="Industrial pipeline application"
+                class="app-card__img"
+              />
+            </div>
+            <div class="app-card__body">
+              <h3 class="app-card__title">Fishnet Manufacturing</h3>
+              <p class="app-card__desc">
+                High-performance twisting solutions for packaging yarn, strapping materials,
+                and reinforcement threads used in modern packaging applications.
+              </p>
+            </div>
+          </article>
+
+          <article class="app-card" tabindex="0">
+            <div class="app-card__img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&q=80"
+                alt="Textile manufacturing application"
+                class="app-card__img"
+              />
+            </div>
+            <div class="app-card__body">
+              <h3 class="app-card__title">Fishnet Manufacturing</h3>
+              <p class="app-card__desc">
+                High-performance twisting solutions for packaging yarn, strapping materials,
+                and reinforcement threads used in modern packaging applications.
+              </p>
+            </div>
+          </article>
+
+          <article class="app-card" tabindex="0">
+            <div class="app-card__img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80"
+                alt="Rope manufacturing application"
+                class="app-card__img"
+              />
+            </div>
+            <div class="app-card__body">
+              <h3 class="app-card__title">Fishnet Manufacturing</h3>
+              <p class="app-card__desc">
+                High-performance twisting solutions for packaging yarn, strapping materials,
+                and reinforcement threads used in modern packaging applications.
+              </p>
+            </div>
+          </article>
+
+          <article class="app-card" tabindex="0">
+            <div class="app-card__img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=500&q=80"
+                alt="Coil packaging application"
+                class="app-card__img"
+              />
+            </div>
+            <div class="app-card__body">
+              <h3 class="app-card__title">Fishnet Manufacturing</h3>
+              <p class="app-card__desc">
+                High-performance twisting solutions for packaging yarn, strapping materials,
+                and reinforcement threads used in modern packaging applications.
+              </p>
+            </div>
+          </article>
+
+          <article class="app-card" tabindex="0">
+            <div class="app-card__img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=500&q=80"
+                alt="Industrial packaging application"
+                class="app-card__img"
+              />
+            </div>
+            <div class="app-card__body">
+              <h3 class="app-card__title">Fishnet Manufacturing</h3>
+              <p class="app-card__desc">
+                High-performance twisting solutions for packaging yarn, strapping materials,
+                and reinforcement threads used in modern packaging applications.
+              </p>
+            </div>
+          </article>
+
+        </div><!-- /.app-carousel__track -->
+      </div><!-- /.app-carousel -->
+    </section><!-- /#applications -->
+
+
+    <!-- ============================================================
+         SECTION 4 – CONTACT / CTA
+         Blue card with contact form on the right
+    ============================================================ -->
+    <section class="contact" id="contact" aria-label="Contact us">
+      <div class="contact__card container">
+
+        <!-- Left side: headline + contact info -->
+        <div class="contact__left">
+          <h2 class="contact__title">
+            Ready to Transform Your<br />Textile Manufacturing?
+          </h2>
+          <p class="contact__subtitle">
+            Get a personalized consultation and quote for machinery solutions tailored
+            to your specific production requirements.
+          </p>
+
+          <hr class="contact__divider" />
+
+          <p class="contact__info">
+            For immediate assistance, feel free to give us a direct call at
+            <strong>+91-XXX-XXX-XXXX.</strong>
+            You can also send us a quick email at
+            <a href="mailto:info@meeraind.com" class="contact__email">info@meeraind.com</a>
+          </p>
+        </div>
+
+        <!-- Right side: contact form card -->
+        <div class="contact__form-wrap" role="form" aria-label="Request a custom quote">
+          <h3 class="contact__form-title">Contact Us Today</h3>
+
+          <!-- NOTE: No <form> element used; button uses onclick handler in JS -->
+          <div class="contact__form">
+            <input
+              type="text"
+              id="fullName"
+              class="contact__input"
+              placeholder="Full Name"
+              aria-label="Full Name"
+              autocomplete="name"
+            />
+            <input
+              type="text"
+              id="companyName"
+              class="contact__input"
+              placeholder="Company Name"
+              aria-label="Company Name"
+              autocomplete="organization"
+            />
+            <input
+              type="email"
+              id="emailAddress"
+              class="contact__input"
+              placeholder="Email Address"
+              aria-label="Email Address"
+              autocomplete="email"
+            />
+
+            <!-- Phone field with country code selector -->
+            <div class="contact__phone-row">
+              <select class="contact__select" aria-label="Country code" id="countryCode">
+                <option value="+91">+91</option>
+                <option value="+1">+1</option>
+                <option value="+44">+44</option>
+                <option value="+971">+971</option>
+                <option value="+65">+65</option>
+              </select>
+              <input
+                type="tel"
+                id="phoneNumber"
+                class="contact__input contact__input--phone"
+                placeholder="7003026616"
+                aria-label="Phone number"
+                autocomplete="tel-national"
+              />
+            </div>
+
+            <!-- Submit button – JS handles validation & feedback -->
+            <button
+              type="button"
+              class="btn btn--dark btn--full"
+              id="submitQuoteBtn"
+              onclick="handleQuoteSubmit()"
+            >
+              Request Custom Quote
+            </button>
+
+            <!-- Inline success / error message (toggled by JS) -->
+            <p class="contact__feedback" id="contactFeedback" aria-live="polite"></p>
+          </div>
+        </div>
+
+      </div><!-- /.contact__card -->
+    </section><!-- /#contact -->
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner container">
+      <p class="footer__copy">&copy; 2025 Meera Industries. All rights reserved.</p>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+
+
+  <!-- Link to our JavaScript file (deferred so DOM is ready) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
